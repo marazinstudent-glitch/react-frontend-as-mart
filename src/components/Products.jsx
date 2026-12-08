@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-const STRAPI_URL = "http://localhost:1337";
+const STRAPI_URL = (import.meta.env.VITE_STRAPI_URL || "http://localhost:1337").replace(/\/$/, "");
 const PRODUCTS_ENDPOINT = `${STRAPI_URL}/api/products?populate=*`;
 
 function matchesCategory(productCategory, selectedCategory) {
